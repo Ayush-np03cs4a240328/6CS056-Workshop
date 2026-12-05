@@ -8,12 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     protected $fillable = [
-        'name',
-        'email',
-        'phone',
-        'address',
-        'date_of_birth',
-    ];
+    'name',
+    'email',
+    'phone',
+    'address',
+    'date_of_birth',
+    'password',
+];
 
     protected function casts(): array
     {

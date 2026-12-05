@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
@@ -22,9 +23,11 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $student = Student::create(
-            $request->validate($this->rules())
-        );
+        $validated = $request->validate($this->rules());
+
+        $validated['password'] = Hash::make($validated['password']);
+
+        $student = Student::create($validated);
 
         return redirect()
             ->route('students.index')
@@ -76,7 +79,7 @@ class StudentController extends Controller
                 'max:255',
                 Rule::unique('students')->ignore($student?->id),
             ],
-
+            'password' => 'required|string|min:8',
             'phone' => 'required|string|max:20',
             'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',
