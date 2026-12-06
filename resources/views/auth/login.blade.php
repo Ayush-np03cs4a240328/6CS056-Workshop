@@ -1,41 +1,18 @@
 <x-layouts.app title="Login">
     <h1>Login</h1>
 
-    <form action="{{ url('/login') }}" method="POST">
+    <form action="{{ route('login') }}" method="POST" class="form-card">
         @csrf
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
-            @error('email')
-                <p class="error">{{ $message }}</p>
-            @enderror
+        <x-form-input name="email" label="Email" type="email" />
+        <x-form-input name="password" label="Password" type="password" />
+
+        <div class="form-group checkbox">
+            <input type="checkbox" id="remember" name="remember" value="1">
+            <label for="remember">Remember</label>
         </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                required
-            >
-            @error('password')
-                <p class="error">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <button type="submit">Login</button>
+        <button type="submit" class="btn">Login</button>
+        <a href="{{ route('register') }}" class="btn btn-secondary">Create an account</a>
     </form>
-
-    <p>
-        Don't have an account?
-        <a href="{{ url('/register') }}">Register here</a>
-    </p>
 </x-layouts.app>

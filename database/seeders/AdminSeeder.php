@@ -10,13 +10,14 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@example.com'],
-            [
-                'name' => 'Admin',
-                'password' => Hash::make('Admin@123'),
-                'role' => 'admin',
-            ]
-        );
+        // 'role' is not mass-assignable (so nobody can register as admin),
+        // therefore the seeder sets it explicitly with forceFill().
+        $admin = User::firstOrNew(['email' => 'admin@example.com']);
+
+        $admin->forceFill([
+            'name' => 'Admin',
+            'password' => Hash::make('Admin@123'),
+            'role' => 'admin',
+        ])->save();
     }
 }

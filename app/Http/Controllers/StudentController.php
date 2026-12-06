@@ -1,11 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
@@ -23,11 +21,7 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate($this->rules());
-
-        $validated['password'] = Hash::make($validated['password']);
-
-        $student = Student::create($validated);
+        $student = Student::create($request->validate($this->rules()));
 
         return redirect()
             ->route('students.index')
@@ -36,23 +30,17 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        return view('student.detail', [
-            'student' => $student,
-        ]);
+        return view('student.detail', ['student' => $student,]);
     }
 
     public function edit(Student $student)
     {
-        return view('student.edit', [
-            'student' => $student,
-        ]);
+        return view('student.edit', ['student' => $student,]);
     }
 
     public function update(Request $request, Student $student)
     {
-        $student->update(
-            $request->validate($this->rules($student))
-        );
+        $student->update($request->validate($this->rules($student)));
 
         return redirect()
             ->route('students.show', $student)
@@ -74,12 +62,10 @@ class StudentController extends Controller
             'name' => 'required|string|max:255',
 
             'email' => [
-                'required',
-                'email',
-                'max:255',
+                'required', 'email', 'max:255',
                 Rule::unique('students')->ignore($student?->id),
             ],
-            'password' => 'required|string|min:8',
+
             'phone' => 'required|string|max:20',
             'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',
