@@ -70,9 +70,22 @@ td {
 .form-group input[type="email"],
 .form-group input[type="date"],
 .form-group input[type="number"],
+.form-group input[type="search"],
 .form-group select,
 .form-group textarea { width: 100%; max-width: 400px; padding: 6px; }
 .form-group.checkbox label { display: inline; }
+
+#student-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#student-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 .error {
     color: #c5221f;

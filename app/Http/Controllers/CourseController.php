@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
@@ -19,6 +20,22 @@ class CourseController extends Controller
             : $user->courses()->latest()->get();
 
         return view('course.list', ['courses' => $courses]);
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $search = trim((string) $request->query('search', ''));
+
+        $query = $user->isAdmin()
+            ? Course::with('user')->latest()
+            : $user->courses()->latest();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json($query->get());
     }
 
     public function create()
