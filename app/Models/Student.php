@@ -13,6 +13,7 @@ class Student extends Model
         'phone',
         'address',
         'date_of_birth',
+        'password',
     ];
 
     protected function casts(): array
